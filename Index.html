@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TongsLib - Каталогизация домашней библиотеки</title>
+    <!-- Подключаем через Google Fonts шрифт Montserrat. Ссылка для выбора шрифта: https://fonts.google.com/ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Подключаем нормализацию стилей для единообразного отображения страницы в разных браузерах. Ссылка для подключения: https://cdnjs.com/libraries/normalize -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+    />
+    <!-- Подключаем шрифт Bellota для заголовков -->
+   <link
+     href="https://fonts.googleapis.com/css2?family=Bellota:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
+     rel="stylesheet"
+   />
+   <!-- Подключаем шрифт Alumni Sans для остального текста -->
+   <link
+     href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+     rel="stylesheet"
+   />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Добавляем шапку сайта -->
+    <header class="header">
+        <!-- Добавляем контейнер -->
+        <div class="container">
+            <!-- Добавляем внутреннюю обёртку для выравнивания логотипа и меню -->
+            <div class="header__inner">
+                <!-- Создаём логотип сайта -->
+                <img src="Image/logo.png" alt="" width="48" height="46">
+                <!-- С помощью списка создаём навигационное меню -->
+                <nav class="menu">
+                    <ul class="menu__list">
+                        <li class="menu__list-item">
+                            <a class="menu__list-link" href="#add-book">Добавление книги</a>
+                        </li>
+                        <li class="menu__list-item">
+                            <a class="menu__list-link" href="#catalog">Каталог</a>
+                        </li>
+                        <li class="menu__list-item">
+                            <a class="menu__list-link" href="#statistics">Статистика</a>
+                        </li>
+                        <li class="menu__list-item">
+                            <a class="menu__list-link" href="#export">Экспорт</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Боковые панели -->
+    <div class="leftBord"></div>
+    <div class="RightBord"></div>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Секция добавления книги -->
+            <section id="add-book" class="section">
+                <h2>Добавление новой книги</h2>
+                <form id="book-form" class="book-form">
+                    <div class="form-group">
+                        <input type="text" id="book-title" placeholder="Название книги" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="book-author" placeholder="Автор" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="book-genre" required>
+                            <option value="">Выберите жанр</option>
+                            <option value="Фантастика">Фантастика</option>
+                            <option value="Детектив">Детектив</option>
+                            <option value="Роман">Роман</option>
+                            <option value="Научная литература">Научная литература</option>
+                            <option value="Биография">Биография</option>
+                            <option value="Поэзия">Поэзия</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="book-year" placeholder="Год издания" min="1000" max="2025">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="book-location" placeholder="Место хранения (например: Шкаф 1, полка 3)">
+                    </div>
+                    <div class="form-group">
+                        <select id="book-status">
+                            <option value="Не прочитана">Не прочитана</option>
+                            <option value="В процессе">В процессе</option>
+                            <option value="Прочитана">Прочитана</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-rating">Рейтинг (1-10):</label>
+                        <input type="range" id="book-rating" min="1" max="10" value="5">
+                        <span id="rating-value">5</span>
+                    </div>
+                    <button type="submit" class="btn-primary">Добавить книгу</button>
+                </form>
+            </section>
+
+            <!-- Секция каталога книг -->
+            <section id="catalog" class="section">
+                <h2>Каталог книг</h2>
+                <div class="search-filter">
+                    <input type="text" id="search-input" placeholder="Поиск по названию или автору...">
+                    <select id="genre-filter">
+                        <option value="">Все жанры</option>
+                        <option value="Фантастика">Фантастика</option>
+                        <option value="Детектив">Детектив</option>
+                        <option value="Роман">Роман</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="">Все статусы</option>
+                        <option value="Не прочитана">Не прочитана</option>
+                        <option value="В процессе">В процессе</option>
+                        <option value="Прочитана">Прочитана</option>
+                    </select>
+                    <button id="sort-year" class="btn-secondary">Сортировать по году</button>
+                </div>
+                <div id="books-container" class="books-container">
+                    <!-- Книги будут добавляться сюда динамически -->
+                </div>
+            </section>
+
+            <!-- Секция статистики -->
+            <section id="statistics" class="section">
+                <h2>Статистика библиотеки</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Всего книг</h3>
+                        <span id="total-books">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Прочитано</h3>
+                        <span id="read-books">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>В процессе</h3>
+                        <span id="reading-books">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Жанры</h3>
+                        <div id="genre-stats"></div>
+                    </div>
+                </div>
+                <div class="charts-container">
+                    <canvas id="genre-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Секция экспорта -->
+            <section id="export" class="section">
+                <h2>Экспорт и импорт данных</h2>
+                <div class="export-actions">
+                    <button id="export-csv" class="btn-primary">Экспорт в CSV</button>
+                    <button id="export-json" class="btn-primary">Экспорт в JSON</button>
+                    <input type="file" id="import-file" accept=".csv,.json" style="display: none;">
+                    <button id="import-btn" class="btn-secondary">Импорт данных</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="podval">
+        <div class="container2">
+            <div class="footerInter">
+                <h1 class="footInfo">Информация</h1>
+                <nav class="footerMenu">
+                    <ul class="footerMenuList">
+                        <li class="footerMenuListitem">
+                            <a class="footerMenuListlink" href="#">Политика конфиденциальности</a>
+                        </li>
+                        <li class="footerMenuListitem">
+                            <a class="footerMenuListlink" href="#">Сертификация</a>
+                        </li>
+                        <li class="footerMenuListitem">
+                            <a class="footerMenuListlink" href="https://www.figma.com/design/Z4V2QzR31TET3aUfAxT2dt/Untitled?node-id=0-1&t=jo2kYZCeUSKolKh1-1">О нас</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
